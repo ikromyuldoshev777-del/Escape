@@ -10,3 +10,23 @@ navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})
 .then(s => v.srcObject = s)
 .catch(e => alert("Kamera ochilmadi: " + e.message));
   </script>
+<div id="t" style="position:fixed;width:70px;height:70px;border-radius:50%;background:radial-gradient(red 30%,#fff 32% 55%,red 57%)"></div>
+<div id="s" style="position:fixed;top:10px;left:10px;color:#fff;font:24px sans-serif">Ochko: 0</div>
+<button id="f" style="position:fixed;left:20px;bottom:20px;width:90px;height:90px;border-radius:50%;background:#c00;color:#fff;border:0;font-size:18px">OTISH</button>
+<script>
+let score = 0;
+function move(){
+  t.style.left = Math.random()*(innerWidth-70)+"px";
+  t.style.top = Math.random()*(innerHeight*0.6)+"px";
+}
+f.onpointerdown = () => {
+  navigator.vibrate && navigator.vibrate(40);
+  const r = t.getBoundingClientRect();
+  if (Math.hypot(r.x+35-innerWidth/2, r.y+35-innerHeight/2) < 40) {
+    s.textContent = "Ochko: " + (++score);
+    move();
+  }
+};
+move();
+setInterval(move, 2500);
+</script>
