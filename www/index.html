@@ -1,0 +1,12 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="margin:0;background:#000;overflow:hidden">
+<video id="v" autoplay playsinline muted
+ style="width:100vw;height:100vh;object-fit:cover"></video>
+<img src="ak.png"
+ style="position:fixed;right:0;bottom:0;width:70%">
+<script>
+navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}})
+.then(s => v.srcObject = s)
+.catch(e => alert("Kamera ochilmadi: " + e.message));
+  </script>
